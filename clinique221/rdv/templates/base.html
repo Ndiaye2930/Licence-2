@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Clinique 221</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+    }
+
+    aside {
+  width: 250px;
+  background-color: #ffffff;
+  color: #343a40;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  position: fixed; /* Fixer la sidebar */
+  top: 0;
+  bottom: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1000;
+}
+
+
+    aside h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0d6efd;
+    }
+
+    aside a {
+      color: #495057;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    aside a:hover {
+      background-color: #e9f2ff;
+      color: #0d6efd;
+    }
+
+    aside hr {
+      border-color: #dee2e6;
+    }
+
+    .sidebar-photo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0d6efd;
+      margin-bottom: 10px;
+    }
+
+    .text-muted-small {
+      font-size: 0.85rem;
+      color: #6c757d;
+    }
+main {
+  flex-grow: 1;
+  padding: 30px;
+  background: #f8f9fa;
+  min-height: 100vh;
+  margin-left: 250px; /* Décale le main pour éviter qu'il passe sous la sidebar */
+}
+
+
+    form button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #0d6efd;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+{% if user.is_authenticated %}
+  <aside>
+    <div class="text-center mb-3">
+      {% if user.photo %}
+        <img src="{{ user.photo.url }}" alt="Photo de profil" class="sidebar-photo">
+      {% else %}
+        <i class="bi bi-person-circle" style="font-size: 80px; color: #adb5bd;"></i>
+      {% endif %}
+      <h4 class="mt-2">{{ user.get_full_name }}</h4>
+      <div class="text-muted-small">{{ user.get_role_display }}</div>
+    </div>
+
+    <hr>
+
+    {% if user.role == 'patient' %}
+      <a href="{% url 'dashboard_patient' %}"><i class="bi bi-house-door-fill"></i> Tableau de bord</a>
+      <a href="{% url 'mes_rendezvous' %}"><i class="bi bi-calendar-check-fill"></i> Mes rendez-vous</a>
+      <a href="{% url 'mes_consultations' %}"><i class="bi bi-journal-medical"></i> Mes consultations</a>
+
+    {% elif user.role == 'medecin' %}
+      <a href="{% url 'dashboard_medecin' %}"><i class="bi bi-house-heart-fill"></i> Tableau de bord</a>
+      <a href="{% url 'rendezvous_medecin' %}"><i class="bi bi-calendar2-check-fill"></i> Mes rendez-vous</a>
+      <a href="{% url 'consultations_medecin' %}"><i class="bi bi-clipboard2-pulse-fill"></i> Consultations</a>
+
+    {% elif user.role == 'secretaire' %}
+      <a href="{% url 'dashboard_secretaire' %}"><i class="bi bi-speedometer2"></i> Tableau de bord</a>
+      <a href="{% url 'valider_rendezvous' %}"><i class="bi bi-patch-check-fill"></i> Valider les rendez-vous</a>
+
+    {% elif user.role == 'responsable' %}
+      <a href="{% url 'dashboard_responsable' %}"><i class="bi bi-bar-chart-steps"></i> Tableau de bord</a>
+      <a href="{% url 'prestations_liste' %}"><i class="bi bi-capsule-pill"></i> Prestations</a>
+    {% endif %}
+
+    {% if user.role in 'secretaire' %}
+      <a href="{% url 'statistiques' %}"><i class="bi bi-bar-chart-line-fill"></i> Statistiques</a>
+    {% endif %}
+
+    <hr>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button class="btn btn-outline-primary btn-sm w-100" type="submit">
+        <i class="bi bi-box-arrow-right"></i> Déconnexion
+      </button>
+    </form>
+  </aside>
+{% endif %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

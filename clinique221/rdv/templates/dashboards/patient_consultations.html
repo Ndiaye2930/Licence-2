@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+  <h2 class="mb-4"><i class="bi bi-journal-medical"></i> Mes consultations</h2>
+
+  <div class="table-responsive shadow-sm">
+    <table class="table table-hover table-bordered align-middle">
+      <thead class="table-primary">
+        <tr>
+          <th><i class="bi bi-calendar-event"></i> Date</th>
+          <th><i class="bi bi-person-fill"></i> Médecin</th>
+          <th><i class="bi bi-thermometer-half"></i> Température</th>
+          <th><i class="bi bi-heart-pulse"></i> Tension</th>
+          <th><i class="bi bi-eye"></i> Détails</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in consultations %}
+          <tr>
+            <td>{{ c.rendezvous.date|date:"d/m/Y" }}</td>
+            <td>{{ c.medecin }}</td>
+            <td>{{ c.temperature }} °C</td>
+            <td>{{ c.tension }}</td>
+            <td>
+              <a href="{% url 'detail_consultation' c.id %}" class="btn btn-sm btn-outline-primary rounded-pill">
+                <i class="bi bi-eye-fill"></i> Voir
+              </a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-center text-muted">Aucune consultation trouvée.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

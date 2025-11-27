@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="mb-4">
+    <h2 class="fw-bold">Bonjour Dr {{ user.last_name }} 👋</h2>
+    <p class="text-muted">Content de vous revoir aujourd’hui, nous sommes le <strong>{{ today|date:"l d F Y" }}</strong>.</p>
+  </div>
+
+  <!-- Statistiques rapides -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm bg-primary text-white">
+        <div class="card-body">
+          <h5 class="card-title"><i class="bi bi-calendar-check"></i> Rendez-vous du jour</h5>
+          <p class="fs-3">{{ rdv_count }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm bg-success text-white">
+        <div class="card-body">
+          <h5 class="card-title"><i class="bi bi-clipboard-pulse"></i> Consultations totales</h5>
+          <p class="fs-3">{{ consultations_count }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm bg-warning text-dark">
+        <div class="card-body">
+          <h5 class="card-title"><i class="bi bi-clock-history"></i> En attente</h5>
+          <p class="fs-3">{{ en_attente_count }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions rapides -->
+  <div class="d-flex gap-3 mb-4">
+    <a href="{% url 'rendezvous_medecin' %}" class="btn btn-outline-primary">
+      <i class="bi bi-calendar-week"></i> Mes rendez-vous
+    </a>
+    <a href="{% url 'consultations_medecin' %}" class="btn btn-outline-success">
+      <i class="bi bi-file-medical"></i> Mes consultations
+    </a>
+  </div>
+
+  <!-- Liste des patients du jour -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3"><i class="bi bi-people-fill"></i> Patients à voir aujourd'hui</h5>
+      {% if patients_du_jour %}
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Heure</th>
+              <th>Type</th>
+              <th>État</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rdv in patients_du_jour %}
+            <tr>
+              <td>{{ rdv.patient.nom }} {{ rdv.patient.prenom }}</td>
+              <td>{{ rdv.heure }}</td>
+              <td>{{ rdv.get_type_display }}</td>
+              <td>
+                {% if rdv.etat == 'en_attente' %}
+                  <span class="badge bg-warning text-dark">En attente</span>
+                {% elif rdv.etat == 'valide' %}
+                  <span class="badge bg-success">Validé</span>
+                {% else %}
+                  <span class="badge bg-danger">Annulé</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if rdv.type == 'consultation' and rdv.etat == 'valide' %}
+                  <a href="{% url 'ajouter_diagnostic' rdv.id %}" class="btn btn-sm btn-outline-primary">Ajouter un diagnostic</a>
+                {% else %}
+                  <span class="text-muted">-</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-muted">Aucun patient prévu aujourd’hui.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Citation -->
+  <div class="card shadow-sm border-0">
+    <div class="card-body bg-light">
+      <blockquote class="blockquote mb-0">
+        <p class="fst-italic">« Le bon médecin soigne la maladie. Le grand médecin soigne le patient. »</p>
+        <footer class="blockquote-footer mt-2">William Osler</footer>
+      </blockquote>
+    </div>
+  </div>
+</div>
+{% endblock %}

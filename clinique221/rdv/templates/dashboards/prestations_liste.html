@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4 text-primary">🧪 Liste des Prestations Médicales</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="table-responsive shadow-sm rounded border">
+    <table class="table table-striped align-middle">
+      <thead class="bg-light text-primary text-center">
+        <tr>
+          <th>🧾 Nom</th>
+          <th>📅 Date de réalisation</th>
+          <th>📊 État</th>
+          <th>👩‍⚕️ Responsable</th>
+          <th>⚙️ Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for prestation in prestations %}
+        <tr>
+          <td>{{ prestation.nom }}</td>
+          <td>
+            {% if prestation.date_realisation %}
+              {{ prestation.date_realisation|date:"d/m/Y" }}
+            {% else %}
+              <span class="text-muted">Non réalisée</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if prestation.etat == 'en_attente' %}
+              <span class="badge bg-warning text-dark">En attente</span>
+            {% elif prestation.etat == 'valide' %}
+              <span class="badge bg-success">Validée</span>
+            {% elif prestation.etat == 'annule' %}
+              <span class="badge bg-danger">Annulée</span>
+            {% else %}
+              <span class="badge bg-secondary">Inconnu</span>
+            {% endif %}
+          </td>
+          <td>{{ prestation.responsable.get_full_name }}</td>
+          <td class="text-center">
+            <a href="{% url 'prestation_detail' prestation.pk %}" class="btn btn-sm btn-outline-primary">
+              🔍 Détails
+            </a>
+
+            {% if prestation.etat != 'annule' %}
+              <a href="{% url 'prestation_annuler' prestation.pk %}" 
+                 class="btn btn-sm btn-outline-danger"
+                 onclick="return confirm('Voulez-vous vraiment annuler cette prestation ?');">
+                 ❌ Annuler
+              </a>
+
+              {% if prestation.etat != 'valide' %}
+              <a href="{% url 'prestation_valider_resultats' prestation.pk %}" class="btn btn-sm btn-outline-success">
+                ✅ Importer Résultats
+              </a>
+              {% endif %}
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center text-muted">Aucune prestation trouvée.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

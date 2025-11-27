@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">
+        <i class="bi bi-calendar-check me-2"></i>Mes rendez-vous du jour
+      </h4>
+    </div>
+
+    <div class="card-body">
+      {% if rendezvous %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light text-center">
+              <tr>
+                <th>Patient</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Heure</th>
+                <th>État</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for rdv in rendezvous %}
+                <tr>
+                  <td>{{ rdv.patient }}</td>
+                  <td>{{ rdv.get_type_display }}</td>
+                  <td>{{ rdv.date|date:"d/m/Y" }}</td>
+                  <td>{{ rdv.heure }}</td>
+                  <td class="text-center">
+                    {% if rdv.etat == 'valide' %}
+                      <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Validé</span>
+                    {% elif rdv.etat == 'annule' %}
+                      <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Annulé</span>
+                    {% else %}
+                      <span class="badge bg-secondary"><i class="bi bi-hourglass-split me-1"></i>En attente</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-center">
+                    {% if rdv.id %}
+                      <a href="{% url 'ajouter_diagnostic' rdv.id %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-clipboard-plus"></i> Diagnostic
+                      </a>
+                    {% else %}
+                      <span class="text-muted">Aucun ID</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info text-center">
+          <i class="bi bi-info-circle me-1"></i> Aucun rendez-vous prévu aujourd’hui.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

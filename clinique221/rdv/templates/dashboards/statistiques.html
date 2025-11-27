@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">
+        <i class="bi bi-bar-chart-line-fill me-2"></i>Statistiques du jour – {{ today|date:"d/m/Y" }}
+      </h4>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card h-100">
+            <div class="card-header bg-light">
+              <strong><i class="bi bi-pie-chart-fill me-2"></i>Activités médicales</strong>
+            </div>
+            <div class="card-body">
+              <canvas id="consultationChart" height="250"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+          <div class="card h-100">
+            <div class="card-header bg-light">
+              <strong><i class="bi bi-people-fill me-2"></i>Médecins disponibles</strong>
+            </div>
+            <div class="card-body">
+              <canvas id="medecinsChart" height="250"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctxConsultation = document.getElementById('consultationChart');
+new Chart(ctxConsultation, {
+  type: 'doughnut',
+  data: {
+    labels: ['Consultations', 'Annulées', 'Prestations'],
+    datasets: [{
+      data: [{{ nb_consultations }}, {{ nb_annulees }}, {{ nb_prestations }}],
+      backgroundColor: ['#198754', '#dc3545', '#0dcaf0'],
+      borderWidth: 1
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      title: {
+        display: true,
+        text: 'Répartition des activités du jour',
+        font: { size: 16 }
+      },
+      legend: {
+        position: 'bottom'
+      }
+    }
+  }
+});
+
+const ctxMedecins = document.getElementById('medecinsChart');
+new Chart(ctxMedecins, {
+  type: 'bar',
+  data: {
+    labels: ['Médecins disponibles'],
+    datasets: [{
+      label: "Nombre",
+      data: [{{ nb_medecins_dispos }}],
+      backgroundColor: '#ffc107'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      title: {
+        display: true,
+        text: "Médecins disponibles aujourd'hui",
+        font: { size: 16 }
+      },
+      legend: {
+        display: false
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        precision: 0,
+        ticks: {
+          stepSize: 1
+        }
+      }
+    }
+  }
+});
+</script>
+{% endblock %}

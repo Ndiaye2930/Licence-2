@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4 text-primary">
+    <i class="bi bi-calendar-check"></i> Mes rendez-vous
+  </h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% if rendezvous %}
+    <div class="table-responsive shadow-sm">
+      <table class="table table-hover align-middle table-bordered">
+        <thead class="table-primary text-center">
+          <tr>
+            <th>Type</th>
+            <th>Médecin / Prestation</th>
+            <th>Date</th>
+            <th>Heure</th>
+            <th>État</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rdv in rendezvous %}
+            <tr>
+              <td>
+                {% if rdv.type == 'consultation' %}
+                  <i class="bi bi-person-badge"></i> Consultation
+                {% else %}
+                  <i class="bi bi-capsule"></i> Prestation
+                {% endif %}
+              </td>
+              <td>
+                {% if rdv.type == 'consultation' and rdv.medecin %}
+                  {{ rdv.medecin }}
+                {% elif rdv.type == 'prestation' and rdv.prestation %}
+                  {{ rdv.prestation.nom }}
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+              <td>{{ rdv.date|date:"d/m/Y" }}</td>
+              <td>{{ rdv.heure|time:"H:i" }}</td>
+              <td>
+                {% if rdv.etat == 'valide' %}
+                  <span class="badge bg-success"><i class="bi bi-check-circle-fill"></i> Validé</span>
+                {% elif rdv.etat == 'en_attente' %}
+                  <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> En attente</span>
+                {% else %}
+                  <span class="badge bg-danger"><i class="bi bi-x-circle-fill"></i> Annulé</span>
+                {% endif %}
+              </td>
+              <td class="text-center">
+                {% now "Y-m-d H:i" as now_str %}
+                {% with rdv_datetime=rdv.date|stringformat:"s"|add:" "|add:rdv.heure|stringformat:"s" %}
+                  {% if rdv.etat != 'annule' and rdv_datetime > now_str %}
+                    <form method="POST" action="{% url 'annuler_rdv' rdv.id %}">
+                      {% csrf_token %}
+                      <button class="btn btn-sm btn-danger" onclick="return confirm('Annuler ce rendez-vous ?')">
+                        <i class="bi bi-x-lg"></i> Annuler
+                      </button>
+                    </form>
+                  {% else %}
+                    <em class="text-muted">-</em>
+                  {% endif %}
+                {% endwith %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info text-center">
+      <i class="bi bi-info-circle"></i> Aucun rendez-vous trouvé.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Détail de la prestation : {{ prestation.nom }}</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Nom</th>
+        <td>{{ prestation.nom }}</td>
+    </tr>
+    <tr>
+        <th>Description</th>
+        <td>{{ prestation.description }}</td>
+    </tr>
+    <tr>
+        <th>Date de réalisation</th>
+        <td>{{ prestation.date_realisation|default:"Non réalisée" }}</td>
+    </tr>
+    <tr>
+        <th>État</th>
+        <td>{{ prestation.etat }}</td>
+    </tr>
+    <tr>
+        <th>Responsable</th>
+        <td>{{ prestation.responsable.get_full_name }}</td>
+    </tr>
+    <tr>
+        <th>Résultats</th>
+        <td>
+            {% if prestation.resultats %}
+                <a href="{{ prestation.resultats.url }}" target="_blank">Télécharger</a>
+            {% else %}
+                Aucun résultat importé.
+            {% endif %}
+        </td>
+    </tr>
+</table>
+
+<a href="{% url 'prestations_liste' %}" class="btn btn-secondary">Retour à la liste</a>
+
+{% endblock %}

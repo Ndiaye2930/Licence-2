@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription | Clinique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #e3f2fd, #ffffff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .register-container {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .register-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 550px;
+      transition: transform 0.3s ease;
+    }
+
+    .register-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+
+    .btn-primary {
+      background-color: #0d6efd;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #0b5ed7;
+    }
+
+    .link-login {
+      font-size: 0.95rem;
+      color: #0d6efd;
+      text-decoration: none;
+    }
+
+    .link-login:hover {
+      text-decoration: underline;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #0d6efd;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .text-danger {
+      font-size: 0.875em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container register-container">
+  <div class="register-box">
+    <div class="logo">
+      <i class="fa-solid fa-user-plus"></i> Inscription
+    </div>
+    <h4 class="text-center mb-4">Créer un compte patient</h4>
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {% for field in form %}
+        <div class="mb-3">
+          {{ field.label_tag }}
+          {{ field }}
+          {% for error in field.errors %}
+            <div class="text-danger">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn btn-primary w-100">
+        <i class="fa-solid fa-user-plus me-2"></i> S'inscrire
+      </button>
+    </form>
+
+    <div class="text-center mt-4">
+      <a href="{% url 'login' %}" class="link-login">
+        <i class="fa-solid fa-arrow-left"></i> Retour à la connexion
+      </a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

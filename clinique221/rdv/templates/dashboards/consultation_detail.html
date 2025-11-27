@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+  <h2 class="mb-4"><i class="bi bi-file-medical"></i> Détail de la consultation</h2>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <p><strong><i class="bi bi-person-badge-fill"></i> Médecin :</strong> {{ consultation.medecin }}</p>
+      <p><strong><i class="bi bi-calendar-event-fill"></i> Date :</strong> {{ consultation.rendezvous.date|date:"d/m/Y" }}</p>
+      <p><strong><i class="bi bi-clock-fill"></i> Heure :</strong> {{ consultation.rendezvous.heure }}</p>
+    </div>
+  </div>
+
+  {% if user.role == 'medecin' %}
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <form method="POST">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save2"></i> Enregistrer
+          </button>
+        </form>
+
+        <a href="{% url 'ajouter_ordonnance' consultation.id %}" class="btn btn-success mt-3">
+          <i class="bi bi-file-earmark-plus"></i> Ajouter / Modifier l’ordonnance
+        </a>
+      </div>
+    </div>
+  {% else %}
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <div class="card text-white bg-primary mb-3">
+          <div class="card-body">
+            <p class="card-text"><strong><i class="bi bi-thermometer-half"></i> Température :</strong> {{ consultation.temperature }} °C</p>
+            <p class="card-text"><strong><i class="bi bi-heart-pulse-fill"></i> Tension :</strong> {{ consultation.tension }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-secondary mb-3">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-clipboard-check"></i> Prestations prescrites :</h5>
+            <ul class="list-group list-group-flush">
+              {% for p in consultation.prestations_prescrites.all %}
+                <li class="list-group-item">{{ p.nom }}</li>
+              {% empty %}
+                <li class="list-group-item text-muted">Aucune prestation prescrite.</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title"><i class="bi bi-capsule"></i> Ordonnance :</h5>
+      {% if ordonnance %}
+        <ul class="list-group" id="ordonnance-content">
+          {% for item in medicaments_posologies %}
+            <li class="list-group-item">
+              <strong>{{ item.medicament.nom }}</strong> — {{ item.posologie }}
+            </li>
+          {% endfor %}
+        </ul>
+        <button id="downloadPdfBtn" class="btn btn-outline-primary mt-3">
+          <i class="bi bi-file-earmark-pdf"></i> Télécharger l'ordonnance (PDF)
+        </button>
+      {% else %}
+        <p class="text-muted">Aucune ordonnance prescrite.</p>
+      {% endif %}
+    </div>
+  </div>
+  <a href="{% url 'mes_consultations' %}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left-circle"></i> Retour
+  </a>
+</div>
+ 
+
+<!-- jsPDF CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const downloadBtn = document.getElementById('downloadPdfBtn');
+    if (!downloadBtn) return;
+
+    downloadBtn.addEventListener('click', () => {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      // Logo (optionnel)
+    // const imgData = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...'; // coupé ici
+//doc.addImage(imgData, 'PNG', 15, 10, 30, 30);
+
+      // Titre
+      doc.setFontSize(18);
+      doc.text("Ordonnance Médicale", 50, 20);
+
+      // Infos médecin, patient, date
+      doc.setFontSize(12);
+      doc.text("Médecin : {{ consultation.medecin}}", 14, 50);
+      doc.text("Date : {{ consultation.rendezvous.date|date:'d/m/Y'}}", 14, 58);
+
+      // Médicaments
+      const ordonnanceContent = document.getElementById('ordonnance-content');
+      if (!ordonnanceContent) {
+        alert("Aucune ordonnance à télécharger !");
+        return;
+      }
+      const lines = ordonnanceContent.querySelectorAll('li');
+      let y = 80;
+
+      doc.setFontSize(14);
+      doc.text("Médicaments prescrits :", 14, y);
+      y += 8;
+
+      doc.setFontSize(12);
+      lines.forEach((li, index) => {
+        const text = li.textContent.trim();
+        doc.text(`${index + 1}. ${text}`, 14, y);
+        y += 8;
+        if (y > 280) {
+          doc.addPage();
+          y = 20;
+        }
+      });
+
+      doc.save('ordonnance.pdf');
+    });
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4 text-primary">🩺 Antécédents Médicaux du Patient</h2>
+
+  {% if antecedents %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped shadow-sm">
+        <thead class="table-primary">
+          <tr>
+            <th>Libellé</th>
+            <th>Patient</th>
+           
+          </tr>
+        </thead>
+        <tbody>
+          {% for ant in antecedents %}
+          <tr>
+             <td>{{ ant.libelle }}</td>
+            <td>{{ ant.patient}}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-warning">Aucun antécédent trouvé pour ce patient.</div>
+  {% endif %}
+
+  <a href="{% url 'ajouter_antecedent' patient_id=patient.id %}" class="btn btn-outline-primary mt-3">
+    ➕ Ajouter un antécédent
+  </a>
+</div>
+{% endblock %}
+ 

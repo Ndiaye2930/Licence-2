@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Ajouter / Modifier l’ordonnance pour la consultation {{ consultation.id }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ formset.management_form }}
+    
+    {% for form in formset %}
+      <div class="card mb-3 p-3 shadow-sm">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-5">
+            {{ form.medicament.label_tag }}
+            {{ form.medicament }}
+            {% if form.medicament.errors %}
+              <div class="text-danger small">{{ form.medicament.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-md-5">
+            {{ form.posologie.label_tag }}
+            {{ form.posologie }}
+            {% if form.posologie.errors %}
+              <div class="text-danger small">{{ form.posologie.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-md-2 pt-4">
+            {% if form.DELETE %}
+              <label class="form-check-label">
+                {{ form.DELETE }} Supprimer
+              </label>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary">Enregistrer l’ordonnance</button>
+  </form>
+
+  <a href="{% url 'detail_consultation' consultation.id %}" class="btn btn-secondary mt-3">← Retour à la consultation</a>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-5 text-center text-primary fw-bold">
+    🎯 Tableau de bord du Responsable
+  </h2>
+
+  <!-- Résumé global -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 bg-light h-100">
+        <div class="card-body text-center">
+          <h6 class="text-muted">👨‍⚕️ Médecins</h6>
+          <h3 class="text-primary fw-bold">{{ nb_medecins }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 bg-light h-100">
+        <div class="card-body text-center">
+          <h6 class="text-muted">🧍 Patients</h6>
+          <h3 class="text-success fw-bold">{{ nb_patients }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 bg-light h-100">
+        <div class="card-body text-center">
+          <h6 class="text-muted">🧪 Prestations</h6>
+          <h3 class="text-warning fw-bold">{{ nb_prestations }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0 bg-light h-100">
+        <div class="card-body text-center">
+          <h6 class="text-muted">📅 Total RDV</h6>
+          <h3 class="text-info fw-bold">{{ nb_rdv_total }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistiques du jour -->
+  <div class="mb-5">
+    <h4 class="mb-4 text-secondary text-center">📊 Statistiques du {{ today|date:"d/m/Y" }}</h4>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card text-white bg-secondary shadow-sm">
+          <div class="card-body text-center">
+            <h6 class="card-title">⏳ RDV en attente</h6>
+            <p class="fs-3">{{ rdv_en_attente }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-white bg-success shadow-sm">
+          <div class="card-body text-center">
+            <h6 class="card-title">✅ RDV validés</h6>
+            <p class="fs-3">{{ rdv_valides }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-white bg-danger shadow-sm">
+          <div class="card-body text-center">
+            <h6 class="card-title">❌ RDV annulés</h6>
+            <p class="fs-3">{{ rdv_annules }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prestations -->
+  <h4 class="mb-4 text-secondary text-center">📦 Prestations</h4>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-start border-4 border-dark">
+        <div class="card-body text-center">
+          <h6 class="text-muted">⏳ En attente</h6>
+          <h3 class="text-dark fw-bold">{{ prestations_attente }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-start border-4 border-success">
+        <div class="card-body text-center">
+          <h6 class="text-muted">✅ Validées</h6>
+          <h3 class="text-success fw-bold">{{ prestations_valides }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-start border-4 border-danger">
+        <div class="card-body text-center">
+          <h6 class="text-muted">❌ Annulées</h6>
+          <h3 class="text-danger fw-bold">{{ prestations_annulees }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
