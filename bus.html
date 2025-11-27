@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Bus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000; /* Fond noir */
+            color: #fff; /* Texte blanc */
+        }
+
+        .table {
+            color: #fff; /* Texte blanc pour le tableau */
+        }
+
+        .modal-content {
+            background-color: #222; /* Fond plus foncé pour le modal */
+            color: #fff;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="">  
+        <nav class="navbar navbar-dark bg-white px-3">
+            <a class="navbar-brand" style="color: black;" href="dashboard.html">Gestion de Bus</a>
+            
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-dark" id="logout-btn">Déconnexion</button>
+            </div>
+        </nav>
+        
+    </div>
+    <div class="container mt-4">
+
+        <center><h1>Liste des Bus</h1></center> 
+
+        <!-- Button to open modal -->
+        <button type="button" class="btn btn-dark mb-4" data-bs-toggle="modal" data-bs-target="#modalAjouterBus">
+            Ajouter un Bus
+        </button>
+        <!-- Liste des bus -->
+        <div id="listeBus">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Immatriculation</th>
+                        <th>Type</th>
+                        <th>Kilométrage</th>
+                        <th>Nombre de Places</th>
+                        <th>État</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="busTableBody">
+                    <!-- Les bus seront affichés ici -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal pour ajouter ou modifier un bus -->
+    <div class="modal fade" id="modalAjouterBus" tabindex="-1" aria-labelledby="modalAjouterBusLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAjouterBusLabel">Ajouter un Bus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Message d'erreur ou de succès -->
+                    <div id="modalMessage" class="alert d-none" role="alert"></div>
+
+                    <form id="formAjouterBus">
+                        <input type="hidden" id="busId">
+                        <div class="mb-3">
+                            <label for="immatriculation" class="form-label">Immatriculation</label>
+                            <input type="text" class="form-control" id="immatriculation" required>
+                        </div> 
+                        <div class="mb-3">
+                            <label for="type" class="form-label">Type de Bus</label>
+                            <select class="form-select" id="type" required>
+                                <option value="" disabled selected>Choisir le type de bus</option>
+                                <option value="DDK">DDK</option>
+                                <option value="Tata">Tata</option>
+                                <option value="Car Rapide">Car Rapide</option>
+                            </select>
+                         </div>
+                        
+                        <div class="mb-3">
+                            <label for="kilometrage" class="form-label">Kilométrage</label>
+                            <input type="number" class="form-control" id="kilometrage" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre_places" class="form-label">Nombre de Places</label>
+                            <input type="number" class="form-control" id="nombre_places" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="etat" class="form-label">État</label>
+                            <select class="form-select" id="etat" required>
+                                <option value="En service">En service</option>
+                                <option value="Hors service">Hors service</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Référence vers le fichier JavaScript -->
+    <script src="js/bus.js"></script>
+</body>
+</html>

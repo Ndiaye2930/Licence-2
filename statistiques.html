@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques des Bus</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000000; /* Fond noir pour toute la page */
+    color: white; /* Texte en blanc */
+}
+
+header {
+    background-color: #222222; /* Fond sombre pour l'en-tête */
+    color: white;
+    text-align: center;
+    padding: 1em 0;
+}
+
+section {
+    padding: 2em;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+h2, h3 {
+    margin-top: 1em;
+    color: #fff;
+}
+
+canvas {
+    margin-top: 2em;
+    background-color: #222; /* Fond des graphiques sombre */
+    border-radius: 10px;
+}
+
+input[type="date"] {
+    background-color: #333; /* Fond sombre pour le champ de sélection de la date */
+    color: #fff;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+input[type="date"]:focus {
+    outline: none;
+    border: 2px solid #42a5f5; /* Focus bleu clair pour le champ date */
+}
+
+.container {
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 1200px;
+}
+
+button {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #444;
+}
+
+footer {
+    background-color: #222222;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+input[type="date"] {
+    margin-top: 20px;
+    background-color: #333;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+input[type="date"]:focus {
+    outline: none;
+    border: 2px solid #42a5f5; /* Accent bleu lors du focus */
+}
+
+canvas {
+    background-color: #1d1d1d; /* Fond noir pour les graphiques */
+}
+
+    </style>
+</head>
+
+<body>
+    
+     
+
+    <section>
+        <h2>Statistiques par Date</h2>
+
+        <label for="date">Choisir une date:</label>
+        <input type="date" id="date" value="2025-03-23">
+        
+        <h3>Lignes disponibles à la date sélectionnée :</h3>
+        <canvas id="lignesDisponiblesChart" width="400" height="200"></canvas>
+
+        <h3>Bus disponibles par ligne :</h3>
+        <canvas id="busDisponiblesChart" width="400" height="200"></canvas>
+
+        <h3>Bus en panne :</h3>
+        <canvas id="busEnPanneChart" width="400" height="200"></canvas>
+
+        <h3>Nombre de tickets vendus par trajet :</h3>
+        <canvas id="ticketsVendusChart" width="400" height="200"></canvas>
+
+        <h3>Montant total des tickets vendus par bus et par ligne :</h3>
+        <canvas id="montantVenduChart" width="400" height="200"></canvas>
+    </section>
+
+    <script src="js/statistiques.js"></script>
+</body>
+</html>

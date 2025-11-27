@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planification des Trajets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        .form-label {
+            color: white;
+        }
+
+        .form-control {
+            background-color: #2a2a2a;
+            color: white;
+            border: 1px solid #444;
+        }
+
+        .form-control:focus {
+            background-color: #333;
+            border-color: #007bff;
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #004085;
+        }
+
+        .container {
+            max-width: 600px;
+        }
+
+        .mb-3 {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="">  
+        <nav class="navbar navbar-dark bg-white px-3">
+            <a class="navbar-brand" style="color: black;" href="dashboard.html">Gestion de Bus</a>
+            
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-dark" id="logout-btn">Déconnexion</button>
+            </div>
+        </nav>
+        
+    </div>
+
+<div class="container mt-5">
+    <h1 class="">Planification des Trajets</h1>
+
+    <!-- Formulaire de planification des trajets -->
+    <form id="formPlanification">
+        <div class="mb-3">
+            <label for="type" class="form-label">Type de Trajet</label>
+            <select id="type" class="form-control" required>
+                <option value="Aller">Aller</option>
+                <option value="Retour">Retour</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="ligne" class="form-label">Sélectionner la Ligne</label>
+            <select id="ligne" class="form-control" required>
+                <!-- Liste des lignes à afficher dynamiquement -->
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="conducteur" class="form-label">Sélectionner le Conducteur</label>
+            <select id="conducteur" class="form-control" required>
+                <!-- Liste des conducteurs disponibles -->
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="date" class="form-label">Date du Trajet</label>
+            <input type="date" id="date" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="tickets" class="form-label">Nombre de Tickets Mis à Disposition</label>
+            <input type="number" id="tickets" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-dark">Planifier le Trajet</button>
+    </form>
+</div>
+
+<script src="js/trajets.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

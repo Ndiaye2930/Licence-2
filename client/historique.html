@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique des Réservations</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+        }
+        .container {
+            margin-top: 80px;
+            max-width: 800px;
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Historique des Réservations</h2>
+        <table class="table table-striped table-dark">
+            <thead>
+                <tr>
+                    <th scope="col">Ligne</th>
+                    <th scope="col">Arrêt</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Tickets</th>
+                </tr>
+            </thead>
+            <tbody id="historiqueTable">
+                <!-- Les réservations seront insérées ici -->
+            </tbody>
+        </table>
+        <br>
+        <a href="profil.html" class="btn btn-secondary w-100">Retour au Profil</a>
+    </div>
+
+    <script>
+        // Fonction pour afficher l'historique des réservations
+        function afficherHistorique() {
+            const reservationsData = JSON.parse(localStorage.getItem("reservations")) || [];
+            const tableBody = document.getElementById("historiqueTable");
+
+            // Si aucune réservation, afficher un message
+            if (reservationsData.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 4;
+                cell.textContent = "Aucune réservation effectuée.";
+                row.appendChild(cell);
+                tableBody.appendChild(row);
+            } else {
+                // Parcourir les réservations et les afficher dans la table
+                reservationsData.forEach(reservation => {
+                    const row = document.createElement("tr");
+
+                    const ligneCell = document.createElement("td");
+                    ligneCell.textContent = reservation.ligne;
+                    row.appendChild(ligneCell);
+
+                    const arretCell = document.createElement("td");
+                    arretCell.textContent = reservation.arret;
+                    row.appendChild(arretCell);
+
+                    const dateCell = document.createElement("td");
+                    dateCell.textContent = reservation.date;
+                    row.appendChild(dateCell);
+
+                    const ticketsCell = document.createElement("td");
+                    ticketsCell.textContent = reservation.tickets;
+                    row.appendChild(ticketsCell);
+
+                    tableBody.appendChild(row);
+                });
+            }
+        }
+
+        // Charger l'historique dès que la page est prête
+        window.onload = function() {
+            afficherHistorique();
+        };
+    </script>
+
+</body>
+</html>

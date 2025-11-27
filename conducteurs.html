@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Conducteurs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000; /* Fond noir */
+            color: #fff; /* Texte blanc */
+        }
+
+        .table {
+            color: #fff; /* Texte blanc pour le tableau */
+        }
+
+        .modal-content {
+            background-color: #222; /* Fond plus foncé pour le modal */
+            color: #fff;
+        }
+        
+    </style>
+
+</head>
+<body>
+    <div class="">  
+        <nav class="navbar navbar-dark bg-white px-3">
+            <a class="navbar-brand" style="color: black;" href="dashboard.html">Gestion de Bus</a>
+            
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-dark" id="logout-btn">Déconnexion</button>
+            </div>
+        </nav>
+        
+    </div>
+    <div class="container mt-4">
+        <center><h1> Liste des Conducteurs</h1></center> 
+        <!-- Button to open modal -->
+        <button type="button" class="btn btn-dark mb-4" data-bs-toggle="modal" data-bs-target="#modalAjouterConducteur">
+            Ajouter un Conducteur
+        </button>
+        <!-- Liste des conducteurs -->
+        <div id="listeConducteurs">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Matricule</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Téléphone</th>
+                        <th>Type de Permis</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="conducteursTableBody">
+                    <!-- Les conducteurs seront affichés ici -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal pour ajouter ou modifier un conducteur -->
+    <div class="modal fade" id="modalAjouterConducteur" tabindex="-1" aria-labelledby="modalAjouterConducteurLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAjouterConducteurLabel">Ajouter un Conducteur</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Message d'erreur ou de succès -->
+                    <div id="modalMessage" class="alert d-none" role="alert"></div>
+
+                    <form id="formAjouterConducteur">
+                        <input type="hidden" id="conducteurId">
+                        <div class="mb-3">
+                            <label for="matricule" class="form-label">Matricule</label>
+                            <input type="text" class="form-control" id="matricule" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nom" class="form-label">Nom</label>
+                            <input type="text" class="form-control" id="nom" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="prenom" class="form-label">Prénom</label>
+                            <input type="text" class="form-control" id="prenom" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telephone" class="form-label">Téléphone</label>
+                            <input type="text" class="form-control" id="telephone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="typePermis" class="form-label">Type de Permis</label>
+                            <select class="form-select" id="typePermis" required>
+                                <option value="" disabled selected>Choisir le type de permis</option>
+                                <option value="Lourd">Lourd</option>
+                                <option value="Léger">Léger</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-dark">Enregistrer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Référence vers le fichier JavaScript -->
+    <script src="js/conducteurs.js"></script>
+</body>
+</html>

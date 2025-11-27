@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation de Tickets</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+     <style>
+        body {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+.container {
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+}
+select, input, button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+button {
+    background-color: #00A8E8;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #0077B6;
+}
+
+     </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Réservation de Tickets</h1>
+        
+        <label for="ligne">Choisir une ligne :</label>
+        <select id="ligne">
+            <option value="ligne1">Ligne 1</option>
+            <option value="ligne2">Ligne 2</option>
+        </select>
+
+        <label for="date">Choisir une date :</label>
+        <input type="date" id="date">
+
+        <button onclick="reserverTicket()">Réserver</button>
+
+        <h2>Statistiques</h2>
+        <canvas id="statsChart"></canvas>
+    </div>
+
+    <script src="js/client.js"></script>
+</body>
+</html>

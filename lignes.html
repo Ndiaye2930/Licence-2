@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Lignes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000; /* Fond noir */
+            color: #fff; /* Texte blanc */
+        }
+
+        .table {
+            color: #fff; /* Texte blanc pour le tableau */
+        }
+
+        .modal-content {
+            background-color: #222; /* Fond plus foncé pour le modal */
+            color: #fff;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="">  
+        <nav class="navbar navbar-dark bg-white px-3">
+            <a class="navbar-brand" style="color: black;" href="dashboard.html">Gestion de Bus</a>
+            
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-dark" id="logout-btn">Déconnexion</button>
+            </div>
+        </nav>
+        
+    </div>
+<div class="container mt-5">
+    <h1 class="text-center"> Liste des Lignes</h1>
+    <button class="btn btn-dark mb-3" onclick="ajouterLigne()">Ajouter une Ligne</button>
+
+    <!-- Table des Lignes -->
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Numéro</th>
+                <th>Nombre de Kilomètres</th>
+                <th>Tarif</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="lignesTableBody">
+            <!-- Les lignes des lignes seront ajoutées ici par JavaScript -->
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal pour ajouter ou modifier une ligne -->
+<div class="modal fade" id="modalAjouterLigne" tabindex="-1" aria-labelledby="modalAjouterLigneLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalAjouterLigneLabel">Ajouter une Ligne</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Message d'erreur ou de succès -->
+                <div id="modalMessage" class="alert d-none" role="alert"></div>
+
+                <form id="formAjouterLigne">
+                    <input type="hidden" id="ligneId">
+                    <div class="mb-3">
+                        <label for="numero" class="form-label">Numéro</label>
+                        <input type="text" class="form-control" id="numero" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="kilometres" class="form-label">Nombre de Kilomètres</label>
+                        <input type="number" class="form-control" id="kilometres" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tarif" class="form-label">Tarif</label>
+                        <input type="number" class="form-control" id="tarif" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/lignes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

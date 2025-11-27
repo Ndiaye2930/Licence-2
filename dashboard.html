@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gestion de Bus</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <style>
+        body {
+    background-color: black;
+    color: white;
+}
+
+.container {
+    margin-top: 20px;
+}
+
+.card {
+    margin-bottom: 20px;
+    background-color: #1c1c1c;
+    color: white;
+    border: 1px solid #333;
+}
+
+.card-header {
+    background-color: white;
+    text-align: center;
+}
+
+.card-body {
+    text-align: center;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    color: black;
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: black;
+}
+
+.btn-dark {
+    background-color: #444;
+    border: none;
+}
+
+    </style>
+<div class="">  
+    <nav class="navbar navbar-dark bg-white px-3">
+        <a class="navbar-brand" style="color: black;" href="#">Gestion de Bus</a>
+        
+        <div class="d-flex align-items-center">
+            <button class="btn btn-dark btn-sm" id="logout-btn">Déconnexion</button>
+        </div>
+    </nav>
+    
+</div>
+<div class="container">
+    <div class="row" id="dashboard-cards">
+        <!-- Les cartes seront insérées ici par JavaScript -->
+    </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

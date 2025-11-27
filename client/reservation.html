@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Réservation Bus</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+        }
+        .container {
+            margin-top: 80px;
+            max-width: 600px;
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Réservation de Ticket</h2>
+        <form id="reservationForm">
+            <div class="mb-3">
+                <label for="ligne" class="form-label">Sélectionnez une ligne</label>
+                <select class="form-select" id="ligne" required>
+                    <option value="">Choisir une ligne</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="arret" class="form-label">Sélectionnez un arrêt</label>
+                <select class="form-select" id="arret" required>
+                    <option value="">Choisir un arrêt</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="date" class="form-label">Date de départ</label>
+                <input type="date" class="form-control" id="date" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="tickets" class="form-label">Nombre de tickets</label>
+                <input type="number" class="form-control" id="tickets" min="1" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Réserver</button>
+        </form>
+
+        <br>
+        <a href="profil.html" class="btn btn-secondary w-100">Retour au Profil</a>
+    </div>
+
+    <script>
+        // Charger les lignes depuis localStorage
+        function chargerLignes() {
+            const lignesData = JSON.parse(localStorage.getItem("lignes")) || [];
+            const ligneSelect = document.getElementById("ligne");
+
+            lignesData.forEach((ligne, index) => {
+                const option = document.createElement("option");
+                option.value = index;
+                option.textContent = `${ligne.numero} - ${ligne.kilometres} km - ${ligne.tarif} FCFA`;
+                ligneSelect.appendChild(option);
+            });
+        }
+
+        // Charger tous les arrêts depuis le localStorage (indépendamment de la ligne)
+        function chargerArrets() {
+            const arretsData = JSON.parse(localStorage.getItem("arrets")) || [];
+            const arretSelect = document.getElementById("arret");
+
+            arretsData.forEach((arret, index) => {
+                const option = document.createElement("option");
+                option.value = index;
+                option.textContent = arret.nom;
+                arretSelect.appendChild(option);
+            });
+        }
+
+        // Charger les lignes et les arrêts dès que la page est prête
+        window.onload = function() {
+            chargerLignes();
+            chargerArrets(); // Charger les arrêts de manière indépendante
+        };
+
+        // Gestion de la réservation
+        document.getElementById("reservationForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const ligneIndex = document.getElementById("ligne").value;
+            const arretIndex = document.getElementById("arret").value;
+            const date = document.getElementById("date").value;
+            const tickets = document.getElementById("tickets").value;
+
+            const lignesData = JSON.parse(localStorage.getItem("lignes")) || [];
+            const arretsData = JSON.parse(localStorage.getItem("arrets")) || [];
+            const ligne = lignesData[ligneIndex];
+            const arret = arretsData[arretIndex];
+
+            if (!ligne || !arret) {
+                alert("Veuillez sélectionner une ligne et un arrêt valides.");
+                return;
+            }
+
+            // Créer un objet réservation
+            const reservation = {
+                ligne: ligne.numero,
+                arret: arret.nom,
+                date: date,
+                tickets: tickets
+            };
+
+            // Ajouter la réservation dans localStorage
+            const reservationsData = JSON.parse(localStorage.getItem("reservations")) || [];
+            reservationsData.push(reservation);
+            localStorage.setItem("reservations", JSON.stringify(reservationsData));
+
+            // Confirmation
+            alert("Réservation effectuée avec succès !");
+            document.getElementById("reservationForm").reset();
+        });
+    </script>
+
+</body>
+</html>
