@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clone WhatsApp Web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts: WhatsApp uses "Helvetica Neue", Arial, sans-serif -->
+  <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset & base */
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: #121b22;
+      color: #e5ddd5;
+      overflow: hidden;
+    }
+    /* Layout */
+    .container-fluid {
+      height: 100vh;
+      display: flex;
+      flex-direction: row;
+      padding: 0;
+    }
+    /* Sidebar: contacts */
+    .sidebar {
+      width: 30%;
+      max-width: 420px;
+      background-color: #202c33;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #111b21;
+    }
+    .sidebar header {
+      padding: 15px;
+      background-color: #202c33;
+      border-bottom: 1px solid #111b21;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sidebar header h5 {
+      color: #e5ddd5;
+      font-weight: 600;
+      font-size: 18px;
+      margin: 0;
+    }
+    .btn-add-contact {
+      background-color: transparent;
+      border: none;
+      color: #25d366;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    #contactsList {
+      flex-grow: 1;
+      overflow-y: auto;
+      background-color: #202c33;
+    }
+    /* Contact item */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-bottom: 1px solid #111b21;
+      transition: background-color 0.2s ease;
+    }
+    .contact-item:hover, .contact-item.active {
+      background-color: #2a3942;
+    }
+    .contact-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .contact-info {
+      margin-left: 15px;
+      flex-grow: 1;
+      color: #e5ddd5;
+    }
+    .contact-name {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .contact-last-message {
+      font-size: 13px;
+      color: #8a9ba8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge-unread {
+      background-color: #25d366;
+      color: #fff;
+      font-weight: 700;
+      min-width: 20px;
+      text-align: center;
+      padding: 2px 7px;
+      font-size: 12px;
+      border-radius: 20px;
+      margin-left: 10px;
+    }
+    /* Sidebar footer */
+    .sidebar-footer {
+      padding: 15px;
+      background-color: #202c33;
+      border-top: 1px solid #111b21;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+    }
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+      border: 2px solid #25d366;
+    }
+    .user-name {
+      font-weight: 600;
+      font-size: 16px;
+      color: #e5ddd5;
+    }
+    .btn-profile, .btn-logout {
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-profile {
+      background-color: transparent;
+      color: #25d366;
+      border: 1px solid #25d366;
+      margin-right: 10px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-profile:hover {
+      background-color: #25d366;
+      color: white;
+    }
+    .btn-logout {
+      background-color: #dc3545;
+      color: white;
+      transition: background-color 0.2s ease;
+    }
+    .btn-logout:hover {
+      background-color: #b02a37;
+    }
+    /* Chat area */
+    .chat-area {
+      flex-grow: 1;
+      background-color: #111b21;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-header {
+      padding: 15px 20px;
+      background-color: #202c33;
+      border-bottom: 1px solid #111b21;
+      color: #e5ddd5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .chat-header h6 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .chat-header .status {
+      font-size: 13px;
+      color: #8a9ba8;
+    }
+    #chatMessages {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: #111b21;
+    }
+    /* Message bubbles */
+    .message {
+      max-width: 70%;
+      padding: 10px 15px;
+      border-radius: 8px;
+      line-height: 1.3;
+      font-size: 15px;
+      position: relative;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      color: #fff;
+      display: inline-block;
+    }
+    .message.sent {
+      background-color: #25d366;
+      align-self: flex-end;
+      border-bottom-right-radius: 0;
+      color: #000;
+    }
+    .message.received {
+      background-color: #2a3942;
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+      color: #e5ddd5;
+    }
+    /* Time on message */
+    .message-time {
+      font-size: 10px;
+      color: rgba(255,255,255,0.6);
+      position: absolute;
+      bottom: 4px;
+      right: 8px;
+    }
+    /* Chat input */
+    .chat-footer {
+      padding: 10px 20px;
+      background-color: #202c33;
+      border-top: 1px solid #111b21;
+      display: flex;
+      align-items: center;
+    }
+    #messageForm {
+      flex-grow: 1;
+      display: flex;
+    }
+    #messageInput {
+      flex-grow: 1;
+      border-radius: 25px;
+      padding: 10px 20px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      background-color: #2a3942;
+      color: white;
+      margin-right: 10px;
+    }
+    #messageInput::placeholder {
+      color: #b0bec5;
+    }
+    #sendButton {
+      background-color: #25d366;
+      border: none;
+      color: black;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.2s ease;
+    }
+    #sendButton:hover {
+      background-color: #128c3e;
+    }
+    /* Scrollbar (Webkit) */
+    #contactsList::-webkit-scrollbar,
+    #chatMessages::-webkit-scrollbar {
+      width: 6px;
+    }
+    #contactsList::-webkit-scrollbar-thumb,
+    #chatMessages::-webkit-scrollbar-thumb {
+      background-color: #25d366;
+      border-radius: 3px;
+    }
+    /* Responsive */
+    @media(max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        max-width: none;
+        height: 40vh;
+        border-right: none;
+        border-bottom: 1px solid #111b21;
+      }
+      .chat-area {
+        height: 60vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid">
+  <!-- Sidebar Contacts -->
+  <div class="sidebar">
+    <header>
+      <h5>WhatsApp</h5>
+      <button id="btnAddContact" class="btn-add-contact" title="Ajouter un contact">＋</button>
+    </header>
+    <div id="contactsList" aria-label="Liste des contacts" role="list"></div>
+    <footer class="sidebar-footer">
+      <div class="user-info">
+        <img id="userAvatar" class="user-avatar" src="" alt="Avatar utilisateur" />
+        <span id="userName"></span>
+      </div>
+      <div>
+        <button id="btnProfile" class="btn-profile">Profil</button>
+        <button id="btnLogout" class="btn-logout">Déconnexion</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Chat Area -->
+  <div class="chat-area" role="main">
+    <div class="chat-header" aria-live="polite">
+      <h6 id="chatHeader">Sélectionnez un contact</h6>
+      <div class="status" id="chatStatus">En ligne</div>
+    </div>
+    <div id="chatMessages" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+    <div class="chat-footer">
+      <form id="messageForm" autocomplete="off" aria-label="Envoyer un message" class="d-flex">
+        <input type="text" id="messageInput" placeholder="Écrire un message..." aria-describedby="sendButton" />
+        <button type="submit" id="sendButton" aria-label="Envoyer">
+          <!-- SVG Send Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-send" viewBox="0 0 24 24">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- Modal Profil -->
+<div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form id="profileForm" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="profileModalLabel">Modifier Profil</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="profileName" class="form-label">Nom</label>
+          <input type="text" id="profileName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="profileStatus" class="form-label">Statut</label>
+          <input type="text" id="profileStatus" class="form-control" />
+        </div>
+        <div class="mb-3">
+          <label for="profileAvatar" class="form-label">URL Avatar</label>
+          <input type="url" id="profileAvatar" class="form-control" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Enregistrer</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Ajouter Contact -->
+<div class="modal fade" id="addContactModal" tabindex="-1" aria-labelledby="addContactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addContactModalLabel">Ajouter un contact</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <div id="addContactList">
+          <!-- Liste des contacts potentiels insérée ici par JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Ton script TypeScript principal -->
+<script type="module" src="/src/main.ts"></script>
+
+</body>
+</html>

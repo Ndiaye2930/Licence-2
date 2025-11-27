@@ -1,0 +1,262 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Marième Ndiaye",
+      "phone": "+221771234567",
+      "avatar": "https://i.pravatar.cc/150?u=marie",
+      "status": "En ligne"
+    },
+    {
+      "id": "2",
+      "name": "Amadou Diop",
+      "phone": "+221770000000",
+      "avatar": "https://i.pravatar.cc/150?u=amadou",
+      "status": "Absent"
+    },
+    {
+      "id": "53d5",
+      "name": "Moussa Fall",
+      "phone": "775460363",
+      "avatar": "https://i.pravatar.cc/150?u=betty",
+      "status": "En ligne"
+    },
+    {
+      "id": "fc51",
+      "name": "Ndiaw Ndiaye",
+      "phone": "+221763970263",
+      "avatar": "https://i.pravatar.cc/150?u=femme",
+      "status": "En ligne"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "1",
+      "userId": "1",
+      "contactId": "2"
+    },
+    {
+      "id": "2",
+      "userId": "2",
+      "contactId": "1"
+    },
+    {
+      "id": "e050",
+      "userId": "53d5",
+      "contactId": "53d5"
+    },
+    {
+      "id": "bd40",
+      "userId": "53d5",
+      "contactId": "53d5"
+    },
+    {
+      "id": "b3f8",
+      "userId": "53d5",
+      "contactId": "1"
+    },
+    {
+      "id": "8030",
+      "userId": "1",
+      "contactId": "53d5"
+    },
+    {
+      "id": "08ae",
+      "userId": "1",
+      "contactId": "53d5"
+    },
+    {
+      "id": "34e9",
+      "userId": "53d5",
+      "contactId": "1"
+    },
+    {
+      "id": "a969",
+      "userId": "53d5",
+      "contactId": "2"
+    },
+    {
+      "id": "f3d8",
+      "userId": "2",
+      "contactId": "53d5"
+    },
+    {
+      "id": "1d88",
+      "userId": "fc51",
+      "contactId": "1"
+    },
+    {
+      "id": "1d01",
+      "userId": "1",
+      "contactId": "fc51"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "1",
+      "user1": "1",
+      "user2": "2"
+    },
+    {
+      "id": "3552",
+      "user1": "53d5",
+      "user2": "53d5"
+    },
+    {
+      "id": "4bd4",
+      "user1": "53d5",
+      "user2": "1"
+    },
+    {
+      "id": "f0b7",
+      "user1": "53d5",
+      "user2": "2"
+    },
+    {
+      "id": "3c36",
+      "user1": "fc51",
+      "user2": "1"
+    }
+  ],
+  "messages": [
+    {
+      "id": "1",
+      "conversationId": "1",
+      "senderId": "1",
+      "text": "Salut Amadou !",
+      "timestamp": "2025-07-12T20:00:00Z",
+      "status": "reçu",
+      "read": false
+    },
+    {
+      "id": "2",
+      "conversationId": "1",
+      "senderId": "2",
+      "text": "Salut Marième, ça va ?",
+      "timestamp": "2025-07-12T20:05:00Z",
+      "status": "received",
+      "read": true
+    },
+    {
+      "id": "ce6f",
+      "conversationId": "1",
+      "senderId": "1",
+      "text": "bien",
+      "timestamp": "2025-07-12T23:52:40.299Z",
+      "status": "sent"
+    },
+    {
+      "id": "f761",
+      "conversationId": "4bd4",
+      "senderId": "53d5",
+      "text": "salut marieme",
+      "timestamp": "2025-07-13T00:39:19.916Z",
+      "status": "sent"
+    },
+    {
+      "id": "0ac5",
+      "conversationId": "3552",
+      "senderId": "53d5",
+      "text": "cc",
+      "timestamp": "2025-07-13T00:55:50.972Z",
+      "status": "sent"
+    },
+    {
+      "id": "8680",
+      "conversationId": "1",
+      "senderId": "2",
+      "text": "salut",
+      "timestamp": "2025-07-13T00:57:21.738Z",
+      "status": "sent",
+      "read": true
+    },
+    {
+      "id": "3d03",
+      "conversationId": "f0b7",
+      "senderId": "53d5",
+      "text": "bonsoir amadou",
+      "timestamp": "2025-07-13T01:21:22.437Z",
+      "status": "sent",
+      "read": true
+    },
+    {
+      "id": "7203",
+      "conversationId": "f0b7",
+      "senderId": "2",
+      "text": "bonsoir comment ça va",
+      "timestamp": "2025-07-13T01:22:10.990Z",
+      "status": "sent",
+      "read": true
+    },
+    {
+      "id": "d277",
+      "conversationId": "f0b7",
+      "senderId": "53d5",
+      "text": "je vais bien alhadoulilah",
+      "timestamp": "2025-07-13T01:23:05.575Z",
+      "status": "sent",
+      "read": true
+    },
+    {
+      "id": "97de",
+      "conversationId": "4bd4",
+      "senderId": "1",
+      "text": "bien alhamdoulilah",
+      "timestamp": "2025-07-13T01:45:55.402Z",
+      "status": "sent"
+    },
+    {
+      "id": "273a",
+      "conversationId": "4bd4",
+      "senderId": "1",
+      "text": "ok",
+      "timestamp": "2025-07-13T01:46:26.643Z",
+      "status": "sent"
+    },
+    {
+      "id": "ea71",
+      "conversationId": "f0b7",
+      "senderId": "2",
+      "text": "merci",
+      "timestamp": "2025-07-13T02:52:30.355Z",
+      "status": "sent",
+      "read": true
+    },
+    {
+      "id": "a0b0",
+      "conversationId": "f0b7",
+      "senderId": "2",
+      "text": "cc",
+      "timestamp": "2025-07-13T03:12:48.525Z",
+      "status": "sent",
+      "read": true
+    },
+    {
+      "id": "06b2",
+      "conversationId": "1",
+      "senderId": "1",
+      "text": "bien",
+      "timestamp": "2025-07-13T03:14:33.226Z",
+      "status": "sent",
+      "read": false
+    },
+    {
+      "id": "882f",
+      "conversationId": "3c36",
+      "senderId": "fc51",
+      "text": "salut comment ça va mareme",
+      "timestamp": "2025-07-14T21:35:37.585Z",
+      "status": "sent",
+      "read": false
+    }
+  ],
+  "status": [
+    {
+      "id": "1",
+      "userId": "2",
+      "type": "text",
+      "content": "En vacances jusqu'au 20 juillet!",
+      "timestamp": "2025-07-10T10:00:00Z"
+    }
+  ]
+}
