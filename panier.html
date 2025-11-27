@@ -1,0 +1,41 @@
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+    <meta charset="UTF-8">
+    <title>Panier d'achat</title>
+    <link rel="stylesheet" href="style2.css">
+    </head>
+    <body>
+    <div class="shop">
+        <h1>Panier d'Achat</h1>
+        
+        <!-- Liste des produits disponibles -->
+        <h3>Produits disponibles</h3>
+        <div class="products">
+        <div class="product">
+            <h4>Produit 1</h4>
+            <p>Prix: 10€</p>
+            <button onclick="addToCart('Produit 1', 10)">Ajouter au panier</button>
+        </div>
+        <div class="product">
+            <h4>Produit 2</h4>
+            <p>Prix: 15€</p>
+            <button onclick="addToCart('Produit 2', 15)">Ajouter au panier</button>
+        </div>
+        <div class="product">
+            <h4>Produit 3</h4>
+            <p>Prix: 20€</p>
+            <button onclick="addToCart('Produit 3', 20)">Ajouter au panier</button>
+        </div>
+        </div>
+        
+        <!-- Panier d'achat -->
+        <h3>Mon Panier</h3>
+        <ul id="cart"></ul>
+        <p>Total: <span id="total">0</span>€</p>
+        <button onclick="clearCart()">Vider le panier</button>
+    </div>
+
+    <script src="script2.js"></script>
+    </body>
+    </html>
